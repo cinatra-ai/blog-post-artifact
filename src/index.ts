@@ -42,8 +42,26 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           createdByRunId: {
             type: "string",
           },
+          // The address the WordPress publish agent writes back onto a post
+          // after it published it (its write-back step, through objects_update).
+          wordpressPublishedUrl: {
+            type: "string",
+          },
+          wordpressPublishedExternalId: {
+            type: "string",
+          },
+          wordpressPublishedRevisionId: {
+            type: "string",
+          },
         },
         additionalProperties: true,
+        // The published fields of a post: what the artifact read returns of
+        // that write-back. `address` passes only as an http or https URL.
+        "x-cinatra-published": {
+          wordpressPublishedUrl: "address",
+          wordpressPublishedExternalId: "text",
+          wordpressPublishedRevisionId: "text",
+        },
       },
     },
   ],

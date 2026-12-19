@@ -91,3 +91,35 @@ describe("the display is published by the package itself", () => {
     }
   });
 });
+
+describe("the published fields of a post", () => {
+  // After a person publishes a post, the WordPress publish agent writes the
+  // post's address back onto it with exactly these three keys. The type
+  // declares them, so the artifact read returns them; nothing else of a post's
+  // data is a published field.
+  const PUBLISHED = {
+    wordpressPublishedUrl: "address",
+    wordpressPublishedExternalId: "text",
+    wordpressPublishedRevisionId: "text",
+  };
+  const ownClaim = () =>
+    (pkg.cinatra.artifact.objectTypes as Array<{ type: string; schema?: Record<string, unknown> }>).find(
+      (c) => c.type === OWN_TYPE,
+    );
+
+  it("declares the keys the WordPress publish agent writes, in its own type's schema", () => {
+    const schema = ownClaim()?.schema as {
+      properties: Record<string, { type?: string }>;
+      "x-cinatra-published"?: Record<string, string>;
+    };
+    expect(schema["x-cinatra-published"]).toEqual(PUBLISHED);
+    expect(Object.keys(schema["x-cinatra-published"] ?? {})).toEqual(Object.keys(PUBLISHED));
+    for (const field of Object.keys(PUBLISHED)) {
+      expect(schema.properties[field]).toEqual({ type: "string" });
+    }
+  });
+
+  it("keeps the typed src manifest's type claims in agreement with package.json", () => {
+    expect(blogPostArtifactManifest.objectTypes).toEqual(pkg.cinatra.artifact.objectTypes);
+  });
+});

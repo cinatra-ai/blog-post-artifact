@@ -97,17 +97,27 @@ describe("the published fields of a post", () => {
   // post's address back onto it with exactly these three keys. The type
   // declares them, so the artifact read returns them; nothing else of a post's
   // data is a published field.
-  const PUBLISHED = {
+  const WORDPRESS = {
     wordpressPublishedUrl: "address",
     wordpressPublishedExternalId: "text",
     wordpressPublishedRevisionId: "text",
   };
+  // After the LinkedIn post that announces a blog post went out, the LinkedIn
+  // publish agent writes that post's address onto the blog post with these
+  // three keys, and refuses a second LinkedIn post for a blog post that carries
+  // one. The read returns them only when the type declares them.
+  const LINKEDIN = {
+    linkedinPublishedUrl: "address",
+    linkedinPublishedExternalId: "text",
+    linkedinPublishedRevisionId: "text",
+  };
+  const PUBLISHED = { ...WORDPRESS, ...LINKEDIN };
   const ownClaim = () =>
     (pkg.cinatra.artifact.objectTypes as Array<{ type: string; schema?: Record<string, unknown> }>).find(
       (c) => c.type === OWN_TYPE,
     );
 
-  it("declares the keys the WordPress publish agent writes, in its own type's schema", () => {
+  it("declares the keys the WordPress and the LinkedIn publish agents write, in its own type's schema", () => {
     const schema = ownClaim()?.schema as {
       properties: Record<string, { type?: string }>;
       "x-cinatra-published"?: Record<string, string>;
@@ -117,6 +127,22 @@ describe("the published fields of a post", () => {
     for (const field of Object.keys(PUBLISHED)) {
       expect(schema.properties[field]).toEqual({ type: "string" });
     }
+  });
+
+  it("declares the keys the LinkedIn publish agent writes, next to the WordPress ones and in the same form", () => {
+    const schema = ownClaim()?.schema as {
+      properties: Record<string, { type?: string }>;
+      "x-cinatra-published"?: Record<string, string>;
+    };
+    const declared = schema["x-cinatra-published"] ?? {};
+    for (const [field, kind] of Object.entries(LINKEDIN)) {
+      expect(declared[field], field).toBe(kind);
+      expect(schema.properties[field], field).toEqual({ type: "string" });
+    }
+    // The address of each destination is an address, its two ids are text.
+    expect(declared.linkedinPublishedUrl).toBe(declared.wordpressPublishedUrl);
+    expect(declared.linkedinPublishedExternalId).toBe(declared.wordpressPublishedExternalId);
+    expect(declared.linkedinPublishedRevisionId).toBe(declared.wordpressPublishedRevisionId);
   });
 
   it("keeps the typed src manifest's type claims in agreement with package.json", () => {

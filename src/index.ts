@@ -53,6 +53,18 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           wordpressPublishedRevisionId: {
             type: "string",
           },
+          // The address the LinkedIn publish agent writes onto the blog post a
+          // LinkedIn post announces, after it posted it (through objects_update).
+          // Its publish refuses a blog post that already carries one.
+          linkedinPublishedUrl: {
+            type: "string",
+          },
+          linkedinPublishedExternalId: {
+            type: "string",
+          },
+          linkedinPublishedRevisionId: {
+            type: "string",
+          },
         },
         additionalProperties: true,
         // The published fields of a post: what the artifact read returns of
@@ -61,6 +73,9 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           wordpressPublishedUrl: "address",
           wordpressPublishedExternalId: "text",
           wordpressPublishedRevisionId: "text",
+          linkedinPublishedUrl: "address",
+          linkedinPublishedExternalId: "text",
+          linkedinPublishedRevisionId: "text",
         },
       },
     },

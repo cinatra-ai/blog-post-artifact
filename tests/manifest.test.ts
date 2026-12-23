@@ -111,7 +111,15 @@ describe("the published fields of a post", () => {
     linkedinPublishedExternalId: "text",
     linkedinPublishedRevisionId: "text",
   };
-  const PUBLISHED = { ...WORDPRESS, ...LINKEDIN };
+  // Right before it posts, the LinkedIn publish agent claims the blog post with
+  // these two keys (the run and the time), and clears them when it is done, so
+  // of two runs started at the same moment only one posts. The read returns
+  // them only when the type declares them.
+  const LINKEDIN_CLAIM = {
+    linkedinPublishClaimRunId: "text",
+    linkedinPublishClaimAt: "text",
+  };
+  const PUBLISHED = { ...WORDPRESS, ...LINKEDIN, ...LINKEDIN_CLAIM };
   const ownClaim = () =>
     (pkg.cinatra.artifact.objectTypes as Array<{ type: string; schema?: Record<string, unknown> }>).find(
       (c) => c.type === OWN_TYPE,
@@ -143,6 +151,18 @@ describe("the published fields of a post", () => {
     expect(declared.linkedinPublishedUrl).toBe(declared.wordpressPublishedUrl);
     expect(declared.linkedinPublishedExternalId).toBe(declared.wordpressPublishedExternalId);
     expect(declared.linkedinPublishedRevisionId).toBe(declared.wordpressPublishedRevisionId);
+  });
+
+  it("declares the two claim keys the LinkedIn publish agent sets before it posts, as text", () => {
+    const schema = ownClaim()?.schema as {
+      properties: Record<string, { type?: string }>;
+      "x-cinatra-published"?: Record<string, string>;
+    };
+    const declared = schema["x-cinatra-published"] ?? {};
+    for (const [field, kind] of Object.entries(LINKEDIN_CLAIM)) {
+      expect(declared[field], field).toBe(kind);
+      expect(schema.properties[field], field).toEqual({ type: "string" });
+    }
   });
 
   it("keeps the typed src manifest's type claims in agreement with package.json", () => {

@@ -65,6 +65,16 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           linkedinPublishedRevisionId: {
             type: "string",
           },
+          // The claim the LinkedIn publish agent sets on the blog post right
+          // before it posts (the run that holds it and when it took it), and
+          // clears when the run is done, so a second run started at the same
+          // moment finds the post taken and posts nothing.
+          linkedinPublishClaimRunId: {
+            type: "string",
+          },
+          linkedinPublishClaimAt: {
+            type: "string",
+          },
         },
         additionalProperties: true,
         // The published fields of a post: what the artifact read returns of
@@ -76,6 +86,8 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           linkedinPublishedUrl: "address",
           linkedinPublishedExternalId: "text",
           linkedinPublishedRevisionId: "text",
+          linkedinPublishClaimRunId: "text",
+          linkedinPublishClaimAt: "text",
         },
       },
     },

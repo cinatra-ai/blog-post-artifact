@@ -1,6 +1,6 @@
 {
   "name": "@cinatra-ai/blog-post-artifact",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@9.15.9",
@@ -113,6 +113,12 @@
               },
               "linkedinPublishedRevisionId": {
                 "type": "string"
+              },
+              "linkedinPublishClaimRunId": {
+                "type": "string"
+              },
+              "linkedinPublishClaimAt": {
+                "type": "string"
               }
             },
             "additionalProperties": true,
@@ -122,7 +128,9 @@
               "wordpressPublishedRevisionId": "text",
               "linkedinPublishedUrl": "address",
               "linkedinPublishedExternalId": "text",
-              "linkedinPublishedRevisionId": "text"
+              "linkedinPublishedRevisionId": "text",
+              "linkedinPublishClaimRunId": "text",
+              "linkedinPublishClaimAt": "text"
             }
           }
         }

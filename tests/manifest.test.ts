@@ -95,8 +95,7 @@ describe("the display is published by the package itself", () => {
 describe("the published fields of a post", () => {
   // After a person publishes a post, the WordPress publish agent writes the
   // post's address back onto it with exactly these three keys. The type
-  // declares them, so the artifact read returns them; nothing else of a post's
-  // data is a published field.
+  // declares them so the artifact read returns them.
   const WORDPRESS = {
     wordpressPublishedUrl: "address",
     wordpressPublishedExternalId: "text",
@@ -119,13 +118,13 @@ describe("the published fields of a post", () => {
     linkedinPublishClaimRunId: "text",
     linkedinPublishClaimAt: "text",
   };
-  const PUBLISHED = { ...WORDPRESS, ...LINKEDIN, ...LINKEDIN_CLAIM };
+  const PUBLISHED = { postExcerpt: "text", ...WORDPRESS, ...LINKEDIN, ...LINKEDIN_CLAIM };
   const ownClaim = () =>
     (pkg.cinatra.artifact.objectTypes as Array<{ type: string; schema?: Record<string, unknown> }>).find(
       (c) => c.type === OWN_TYPE,
     );
 
-  it("declares the keys the WordPress and the LinkedIn publish agents write, in its own type's schema", () => {
+  it("declares the draft excerpt and the fields WordPress and LinkedIn publish agents write", () => {
     const schema = ownClaim()?.schema as {
       properties: Record<string, { type?: string }>;
       "x-cinatra-published"?: Record<string, string>;
@@ -133,7 +132,7 @@ describe("the published fields of a post", () => {
     expect(schema["x-cinatra-published"]).toEqual(PUBLISHED);
     expect(Object.keys(schema["x-cinatra-published"] ?? {})).toEqual(Object.keys(PUBLISHED));
     for (const field of Object.keys(PUBLISHED)) {
-      expect(schema.properties[field]).toEqual({ type: "string" });
+      expect(schema.properties[field], field).toEqual({ type: "string" });
     }
   });
 

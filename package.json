@@ -93,6 +93,9 @@
               "bodyMarkdown": {
                 "type": "string"
               },
+              "postExcerpt": {
+                "type": "string"
+              },
               "createdByRunId": {
                 "type": "string"
               },
@@ -123,6 +126,7 @@
             },
             "additionalProperties": true,
             "x-cinatra-published": {
+              "postExcerpt": "text",
               "wordpressPublishedUrl": "address",
               "wordpressPublishedExternalId": "text",
               "wordpressPublishedRevisionId": "text",

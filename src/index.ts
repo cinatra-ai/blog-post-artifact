@@ -39,6 +39,10 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           bodyMarkdown: {
             type: "string",
           },
+          // The application reserves `excerpt` for its own artifact row summary.
+          postExcerpt: {
+            type: "string",
+          },
           createdByRunId: {
             type: "string",
           },
@@ -77,9 +81,10 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           },
         },
         additionalProperties: true,
-        // The published fields of a post: what the artifact read returns of
-        // that write-back. `address` passes only as an http or https URL.
+        // Artifact reads return the draft excerpt and publish agent fields.
+        // `address` passes only as an http or https URL.
         "x-cinatra-published": {
+          postExcerpt: "text",
           wordpressPublishedUrl: "address",
           wordpressPublishedExternalId: "text",
           wordpressPublishedRevisionId: "text",

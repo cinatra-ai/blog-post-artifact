@@ -119,5 +119,5 @@ export {
 // TYPES ONLY, AND FROM THE SANITIZER-FREE CONTRACT MODULE. The view leaf reaches
 // the host-provided sanitizer, and a type re-export from THAT module would make
 // a compiler follow it there. This root module must stay resolvable with nothing
-// installed. The suggestion projector is imported at its own published subpath.
+// installed.
 export type { TextView, TextFloorReason } from "./renderers/text-view-contract";

@@ -2,7 +2,7 @@
 // The packaging of this extension: it registers NO display of its own — a blog
 // post is drawn by the display of its content type — while it keeps its own
 // accepted form, its own type, its optional SDK peer and an exports map that
-// names only the package root and the suggestion projector.
+// names only the package root.
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -41,12 +41,11 @@ describe("the display is declared for this extension's own type", () => {
   // A blog post is drawn by the display of its content type — markdown by the
   // Markdown extension's display, in the preview as on the full page — so this
   // package declares no `ui` block, its typed manifest carries no `ui` member,
-  // and its exports publish no display subpath: only the package root and the
-  // suggestion projector.
+  // and its exports publish no display subpath: only the package root.
   it("registers NO renderer of its own for any slot", () => {
     expect(pkg.cinatra.artifact.ui).toBeUndefined();
     expect(blogPostArtifactManifest.ui).toBeUndefined();
-    expect(Object.keys(pkg.exports).sort()).toEqual([".", "./src/suggestion-projector"]);
+    expect(Object.keys(pkg.exports).sort()).toEqual(["."]);
   });
 
   it("pins the form this extension accepts and its own type", () => {

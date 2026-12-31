@@ -107,6 +107,12 @@
               "wordpressPublishedRevisionId": {
                 "type": "string"
               },
+              "wordpressPublishedSiteName": {
+                "type": "string"
+              },
+              "wordpressPublishedSiteUrl": {
+                "type": "string"
+              },
               "linkedinPublishedUrl": {
                 "type": "string"
               },
@@ -114,6 +120,12 @@
                 "type": "string"
               },
               "linkedinPublishedRevisionId": {
+                "type": "string"
+              },
+              "linkedinPublishedAccountId": {
+                "type": "string"
+              },
+              "linkedinPublishedAccountName": {
                 "type": "string"
               },
               "linkedinPublishClaimRunId": {
@@ -129,9 +141,13 @@
               "wordpressPublishedUrl": "address",
               "wordpressPublishedExternalId": "text",
               "wordpressPublishedRevisionId": "text",
+              "wordpressPublishedSiteName": "text",
+              "wordpressPublishedSiteUrl": "address",
               "linkedinPublishedUrl": "address",
               "linkedinPublishedExternalId": "text",
               "linkedinPublishedRevisionId": "text",
+              "linkedinPublishedAccountId": "text",
+              "linkedinPublishedAccountName": "text",
               "linkedinPublishClaimRunId": "text",
               "linkedinPublishClaimAt": "text"
             }

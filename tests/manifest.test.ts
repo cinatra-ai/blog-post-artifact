@@ -99,6 +99,10 @@ describe("the published fields of a post", () => {
     wordpressPublishedUrl: "address",
     wordpressPublishedExternalId: "text",
     wordpressPublishedRevisionId: "text",
+    // The site it went to. The type declares it first, so that a read returns
+    // it as soon as the agent writes it.
+    wordpressPublishedSiteName: "text",
+    wordpressPublishedSiteUrl: "address",
   };
   // After the LinkedIn post that announces a blog post went out, the LinkedIn
   // publish agent writes that post's address onto the blog post with these
@@ -108,6 +112,9 @@ describe("the published fields of a post", () => {
     linkedinPublishedUrl: "address",
     linkedinPublishedExternalId: "text",
     linkedinPublishedRevisionId: "text",
+    // The account it went to, declared first for the same reason.
+    linkedinPublishedAccountId: "text",
+    linkedinPublishedAccountName: "text",
   };
   // Right before it posts, the LinkedIn publish agent claims the blog post with
   // these two keys (the run and the time), and clears them when it is done, so

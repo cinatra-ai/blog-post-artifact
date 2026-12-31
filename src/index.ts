@@ -57,6 +57,13 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           wordpressPublishedRevisionId: {
             type: "string",
           },
+          // The site the post was published to: its name and its address.
+          wordpressPublishedSiteName: {
+            type: "string",
+          },
+          wordpressPublishedSiteUrl: {
+            type: "string",
+          },
           // The address the LinkedIn publish agent writes onto the blog post a
           // LinkedIn post announces, after it posted it (through objects_update).
           // Its publish refuses a blog post that already carries one.
@@ -67,6 +74,13 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
             type: "string",
           },
           linkedinPublishedRevisionId: {
+            type: "string",
+          },
+          // The LinkedIn account that post was published with.
+          linkedinPublishedAccountId: {
+            type: "string",
+          },
+          linkedinPublishedAccountName: {
             type: "string",
           },
           // The claim the LinkedIn publish agent sets on the blog post right
@@ -88,9 +102,13 @@ export const blogPostArtifactManifest: SemanticArtifactManifest = {
           wordpressPublishedUrl: "address",
           wordpressPublishedExternalId: "text",
           wordpressPublishedRevisionId: "text",
+          wordpressPublishedSiteName: "text",
+          wordpressPublishedSiteUrl: "address",
           linkedinPublishedUrl: "address",
           linkedinPublishedExternalId: "text",
           linkedinPublishedRevisionId: "text",
+          linkedinPublishedAccountId: "text",
+          linkedinPublishedAccountName: "text",
           linkedinPublishClaimRunId: "text",
           linkedinPublishClaimAt: "text",
         },
